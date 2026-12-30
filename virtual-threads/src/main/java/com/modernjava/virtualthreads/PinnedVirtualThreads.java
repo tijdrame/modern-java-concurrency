@@ -11,13 +11,13 @@ public class PinnedVirtualThreads {
 
     static AtomicInteger atomicInteger = new AtomicInteger();
 
-    public static void main(String[] args) {
+    void main() {
         var counter = new Counter();
         int MAX_THREADS = 10;
         IntStream.rangeClosed(1, MAX_THREADS)
                 .forEach((i) -> {
-                    //Thread.ofVirtual().start(() -> new Counter().getAndIncrement(i));
-                    Thread.ofVirtual().start(() -> new Counter().getAndIncrementUsingRentrantLock(i));
+                    Thread.ofVirtual().start(() -> new Counter().getAndIncrement(i));
+                    //Thread.ofVirtual().start(() -> new Counter().getAndIncrementUsingRentrantLock(i));
                     atomicInteger.incrementAndGet();
                     log("No of threads : " + atomicInteger.get());
                 });

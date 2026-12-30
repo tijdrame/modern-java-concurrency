@@ -19,4 +19,15 @@ public class BlockingController {
         this.remoteServiceClient = remoteServiceClient;
     }
 
+    @GetMapping("/blocking/{seconds}")
+    public ResponseEntity<String> block(@PathVariable Integer seconds){
+        log.info("Recieved the request with seconds: {}", seconds);
+        return ResponseEntity.ok(remoteServiceClient.invokeBlockingService(seconds));
+    }
+
+    @GetMapping("/currentThread")
+    public String currentThread(){
+        return Thread.currentThread().toString();
+    }
+
 }

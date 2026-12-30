@@ -20,8 +20,11 @@ public class MaxThreads {
         log("finished doSomeWork : " + index);
     }
 
-    public static void main(String[] args) {
-
+    void main() {
+        int MAX_THREADS = 50000;
+        IntStream.rangeClosed(1, MAX_THREADS)
+                .forEach(i -> Thread.ofPlatform().start(
+                        ()-> MaxThreads.doSomeWork(i)));
         log("Program Completed!");
 
     }

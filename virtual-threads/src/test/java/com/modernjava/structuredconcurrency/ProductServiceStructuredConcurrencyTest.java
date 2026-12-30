@@ -12,8 +12,7 @@ import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import static com.modernjava.util.LoggerUtil.log;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
@@ -34,20 +33,45 @@ class ProductServiceStructuredConcurrencyTest {
     @Spy
     ReviewService reviewService;
 
-//    @Spy
-//    DeliveryService deliveryService;
+    @Spy
+    DeliveryService deliveryService;
 
     @InjectMocks
     ProductServiceStructuredConcurrency productServiceStructuredConcurrency;
 
     @Test
     void retrieveProductDetails() {
-
+        var product = productServiceStructuredConcurrency.retrieveProductDetails("ABC");
+        assertNotNull(product);
+        assertNotNull(product.productInfo());
+        assertNotNull(product.reviews());
     }
 
     @Test
     void retrieveProductDetails_Exception() {
+        when(reviewService.retrieveReviews(anyString()))
+                .thenThrow(new RuntimeException("Exception calling review service"));
+        var exception = assertThrows(RuntimeException.class,
+                ()-> productServiceStructuredConcurrency.retrieveProductDetails("ABC"));
+        assertTrue(exception.getMessage().contains("Exception calling review service"));
+    }
 
+    @Test
+    void retrieveProductDetailsV2() {
+        var productV2 = productServiceStructuredConcurrency.retrieveProductDetailsV2("ABC");
+        assertNotNull(productV2);
+        assertNotNull(productV2.productInfo());
+        assertNotNull(productV2.reviews());
+        assertNotNull(productV2.deliveryDetails());
+    }
+
+    @Test
+    void retrieveProductDetailsV2Http() {
+        var productV2 = productServiceStructuredConcurrency.retrieveProductDetailsV2Http("ABC");
+        assertNotNull(productV2);
+        assertNotNull(productV2.productInfo());
+        assertNotNull(productV2.reviews());
+        assertNotNull(productV2.deliveryDetails());
     }
 
 }

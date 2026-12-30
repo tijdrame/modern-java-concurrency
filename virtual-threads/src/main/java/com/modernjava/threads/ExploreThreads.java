@@ -1,6 +1,7 @@
 package com.modernjava.threads;
 
 import com.modernjava.util.CommonUtil;
+
 import static com.modernjava.util.LoggerUtil.log;
 
 public class ExploreThreads {
@@ -12,6 +13,15 @@ public class ExploreThreads {
     }
 
     void main() {
-
+        var thread1 = Thread.ofPlatform().name("t1");
+        var thread2 = Thread.ofPlatform().name("t2");
+        var thread3 = Thread.ofPlatform().name("t3")
+                .unstarted(() -> log("Run task 3 in the background"));
+        thread1.start(() ->
+                log("Run task 1 in the background")
+        );
+        thread2.start(ExploreThreads::doSomeWork);
+        thread3.start();
+        log("Program Completed");
     }
 }
